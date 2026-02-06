@@ -1,41 +1,132 @@
-# Supply-Chain-forecasting-deep-learning
+# Supply Chain Demand Forecasting with Deep Learning
 
-Problem Statement:
-1. Understanding sales trends to forecast future sales
-2. Inventory Optimization: matching store inventory with actual needs to reduce storage space needed/rental cost
-3. Replenishment Optimization: optimizing replenishment quantity per order to minimize the number of replenishments between warehouse and stores 
-(Warehousing & Transportation Costs)
-4. Finding out factors that affect sales to design and optimize the business model
+**Sales and demand forecasting for supply chain optimization using machine learning and deep learning.** Compare Linear Regression, XGBoost, CNN, LSTM, CNN-LSTM, GRU, and Transformer models for inventory and replenishment optimization.
 
-Comparision between Machine Learning and Deep Learning models:
+---
 
-Machine Learning Models used:
-1. Linear Regressor: Model  finds the best fit linear line between dependent and independent variables
-2. XGBoost: Implementation of Gradient Boosted decision trees
+## Author & Contact
 
-Deep Learning Models used:
-1. CNN: Feedforward neural network effective in forecasting time series problems
-2. LSTM: It is a form of RNN which overcomes the shortcomings of RNN models
-3. CNN+LSTM: Used to extract the features of the input time data and predict the same for the next day 
-4. GRU: Designed to avoid vanishing gradient problem with fewer parameters.
-5. Transformers: Adopts the mechanism of self-attention, differentially weighting the significance of each part of the input data. 
+| | |
+|---|---|
+| **Author** | KuchikiRenji |
+| **Email** | [KuchikiRenji@outlook.com](mailto:KuchikiRenji@outlook.com) |
+| **GitHub** | [github.com/KuchikiRenji](https://github.com/KuchikiRenji) |
+| **Discord** | `kuchiki_renji` |
 
-Conclusion:
-ML model XGBoost and DL model CNN+LSTM prove to be more accurate in this project.
+---
 
-Advantages of XGBoost Model:
-1. Produce reasonable forecasts with no hyperparameter tuning 
-2. Demand for fewer data and fewer features
-3. Explicitly adds a regularization term to the objective function to control the complexity of the model
-4. Prevents overfitting, and improve the generalization ability 
-5. Supports parallel selection of split points, thereby increasing the operating speed
+## Table of Contents
 
-Advantages of CNN+LSTM Model
-1. Convolution Layer: The characteristics are derived from the data 
-2. Grouping: Reduces the dimensionality of each feature map but retains the most important information 
-3. Flatten: Converts the data into a 1D matrix to enter it in the next layer. 
-We flatten the output of the Convolutional layers to create a single long feature vector.
-4. Fully Connected: This helps connect each neuron in one layer with each neuron in another layer
+- [Overview](#overview)
+- [Problem Statement](#problem-statement)
+- [Models Compared](#models-compared)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Key Results](#key-results)
+- [License](#license)
 
- 
+---
 
+## Overview
+
+This repository implements **supply chain demand forecasting** and **sales forecasting** using both **machine learning** and **deep learning** models. The goal is to predict future sales to support:
+
+- **Inventory optimization** — match store inventory to demand and reduce storage/rental costs  
+- **Replenishment optimization** — optimize order quantities to minimize warehouse-to-store replenishments and cut warehousing and transportation costs  
+- **Business model design** — identify factors that drive sales for strategy and optimization  
+
+The project uses store–item daily sales data (date, store, item, sales) with rich time-based and aggregate features, and compares multiple ML/DL architectures for accuracy and practicality.
+
+---
+
+## Problem Statement
+
+1. **Sales trend understanding** — Forecast future sales from historical patterns.  
+2. **Inventory optimization** — Align store inventory with actual demand to reduce storage space and rental cost.  
+3. **Replenishment optimization** — Optimize replenishment quantity per order to minimize the number of replenishments between warehouse and stores (reducing warehousing and transportation costs).  
+4. **Factor analysis** — Find factors that affect sales to design and optimize the business model.
+
+---
+
+## Models Compared
+
+### Machine Learning
+
+| Model | Description |
+|-------|-------------|
+| **Linear Regression** | Best-fit linear relationship between dependent and independent variables. |
+| **XGBoost** | Gradient boosted decision trees with regularization and parallel split selection. |
+
+### Deep Learning
+
+| Model | Description |
+|-------|-------------|
+| **CNN** | Feedforward network effective for time series forecasting. |
+| **LSTM** | Recurrent network that addresses standard RNN limitations. |
+| **CNN-LSTM** | CNN for feature extraction from time series, LSTM for sequence prediction. |
+| **GRU** | Gated recurrent unit with fewer parameters, designed to mitigate vanishing gradients. |
+| **Transformer** | Self-attention over input sequence, weighting importance of each time step. |
+
+---
+
+## Project Structure
+
+```
+Supply-Chain-forecasting-deep-learning/
+├── README.md
+├── Transformer.py              # Transformer model (Keras/TensorFlow)
+├── Sales Demand Forecast.ipynb # Main notebook: ML + DL comparison
+├── Sales Demand Forecast- Transformer model.ipynb  # Transformer pipeline
+├── CNN_MODEL.h5
+├── CNN-LSTM_MODEL.h5
+├── GRU_MODEL.h5
+└── LSTM_MODEL.h5
+```
+
+- **Notebooks**: Data loading, feature engineering, training, and evaluation for all models.  
+- **Transformer.py**: Reusable Transformer architecture with configurable look-back, horizon, and attention.  
+- **Pre-trained models**: Saved Keras models (`.h5`) for CNN, CNN-LSTM, GRU, and LSTM.
+
+---
+
+## Getting Started
+
+### Requirements
+
+- **Python** 3.7+  
+- **Libraries**: `tensorflow` (or `keras`), `scikit-learn`, `pandas`, `numpy`, `xgboost`, `matplotlib`, `seaborn`, `plotly`  
+
+Install core dependencies:
+
+```bash
+pip install tensorflow scikit-learn pandas numpy xgboost matplotlib seaborn plotly
+```
+
+For the Transformer notebook, ensure `parameters.json` and `utils` (e.g. `utils.py` with `rmse`, `smape`, `coeff_determination`, `series_to_supervised`) are available in the project root.
+
+### Data
+
+The notebooks expect a **train** dataset with columns: `date`, `store`, `item`, `sales`. Update the CSV path in the notebook to your own file (e.g. replace the path to `train.csv` with your dataset location).
+
+### Run the notebooks
+
+1. Open `Sales Demand Forecast.ipynb` for the full ML/DL comparison (Linear Regression, XGBoost, CNN, LSTM, CNN-LSTM, GRU).  
+2. Open `Sales Demand Forecast- Transformer model.ipynb` for the Transformer-based forecasting pipeline.
+
+---
+
+## Key Results
+
+- **Best performers** in this project: **XGBoost** (ML) and **CNN-LSTM** (DL).  
+- **XGBoost**: Good forecasts with minimal hyperparameter tuning, works with fewer data/features, includes regularization to limit overfitting and supports fast parallel training.  
+- **CNN-LSTM**: Convolution layers extract features from time series, pooling retains important information, and the LSTM layer models temporal dependencies for accurate next-step prediction.
+
+---
+
+## License
+
+This project is open source. For usage and licensing terms, see the repository license or contact the author.
+
+---
+
+**Keywords:** supply chain forecasting, demand forecasting, sales forecasting, deep learning, LSTM, CNN, Transformer, XGBoost, time series, inventory optimization, replenishment optimization, TensorFlow, Keras.
